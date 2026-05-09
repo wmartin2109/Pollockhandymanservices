@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pollock Handyman Services | Your Local Handyman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1e293b;
+      --navy-dark: #0f172a;
+      --orange: #f97316;
+      --orange-dark: #ea6d0e;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo .icon {
+      width: 40px; height: 40px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav-logo span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .nav-logo small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.65rem;
+      color: var(--orange);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--orange-dark) !important; color: white !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 5%;
+      max-width: 760px;
+      margin-top: 72px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: var(--orange);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 40px;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      color: white;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 560px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--light); }
+
+    .services-header { margin-bottom: 52px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 14px;
+      padding: 34px 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 20px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--orange);
+      border-radius: 4px 0 0 4px;
+      transform: scaleY(0);
+      transition: transform 0.2s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      background: rgba(249, 115, 22, 0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--navy-dark);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery { background: var(--white); }
+
+    .gallery-header { margin-bottom: 40px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+      min-height: 220px;
+    }
+
+    .gallery-item:first-child img { min-height: 460px; }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .gallery-item:hover .overlay { opacity: 1; }
+
+    /* ── WHY US ── */
+    .why { background: var(--navy-dark); color: white; }
+
+    .why .section-title { color: white; }
+    .why .section-sub { color: rgba(255,255,255,0.65); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-top: 52px;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.2s;
+    }
+
+    .why-item:hover { background: rgba(255,255,255,0.09); }
+
+    .why-item i {
+      font-size: 2.2rem;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .why-item h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .why-item p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--light); }
+
+    .testimonials-header { margin-bottom: 48px; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--orange);
+      padding: 72px 5%;
+      text-align: center;
+    }
+
+    .cta-band h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .cta-band p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--orange);
+      padding: 15px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 48px;
+    }
+
+    .contact-info p {
+      color: var(--gray);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(249, 115, 22, 0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--orange);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .contact-item a, .contact-item span {
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-item a:hover { color: var(--orange); }
+
+    .contact-form {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .contact-form h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--navy-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--navy-dark);
+      background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .form-group textarea { min-height: 110px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+
+    .form-submit:hover { background: var(--orange-dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 5% 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer-links h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy-dark); padding: 20px 5%; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-row: auto; }
+
+      .contact-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="icon"><i class="fas fa-wrench"></i></div>
+      <span>Pollock Handyman
+        <small>Services</small>
+      </span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Our Work</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-shield-halved"></i> Trusted Local Handyman</div>
+      <h1>No Job <span>Too Small,</span><br>No Problem Too Big.</h1>
+      <p>From quick fixes to full room makeovers — Pollock Handyman Services handles it all. Fast, reliable, and done right the first time.</p>
+      <div class="hero-actions">
+        <a href="tel:+1234567890" class="btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="#services" class="btn-outline"><i class="fas fa-arrow-down"></i> See Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><span>Jobs Completed</span></div>
+      <div class="hero-stat"><strong>5★</strong><span>Average Rating</span></div>
+      <div class="hero-stat"><strong>Same Day</strong><span>Response</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Satisfaction</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-header">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Services Built Around<br>Your Home's Needs</h2>
+      <p class="section-sub">Whatever the job, we bring the tools, expertise, and work ethic to get it done right — on time and within budget.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+        <h3>Home Repairs & Maintenance</h3>
+        <p>Leaky faucets, broken hinges, stuck doors, cracked tiles — we handle the everyday repairs that keep your home running smoothly.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-couch"></i></div>
+        <h3>Furniture Assembly</h3>
+        <p>IKEA, Wayfair, Amazon — any flat-pack furniture assembled quickly and correctly. We handle the instructions so you don't have to.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Electrical & Lighting</h3>
+        <p>Light fixture swaps, ceiling fans, dimmer switches, outlet replacements, and more. Safe, clean electrical work done by a professional.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tv"></i></div>
+        <h3>TV & Appliance Mounting</h3>
+        <p>TV wall mounts, shelving, appliance hookups and installations — we make sure everything is level, secure, and looks great.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+        <h3>Painting & Drywall</h3>
+        <p>Interior painting, patch and repair, texture matching — we bring fresh life to any room with clean, professional results.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-hammer"></i></div>
+        <h3>General Handyman Work</h3>
+        <p>Caulking, weatherstripping, shelving, minor plumbing, outdoor work — if it needs fixing, we can handle it. Just ask.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header">
+      <span class="section-label">Our Work</span>
+      <h2 class="section-title">Built With Pride,<br>Done With Care</h2>
+      <p class="section-sub">Every job we take on gets our full attention, from the first visit to the final walkthrough.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=900&q=80" alt="Handyman at work" loading="lazy" />
+        <div class="overlay">Professional craftsmanship</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1623161551727-54c918bdcec1?auto=format&fit=crop&w=700&q=80" alt="Drill work" loading="lazy" />
+        <div class="overlay">Precision installations</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?auto=format&fit=crop&w=700&q=80" alt="Power tools" loading="lazy" />
+        <div class="overlay">Right tools for every job</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=700&q=80" alt="Woodwork" loading="lazy" />
+        <div class="overlay">Quality results every time</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1676311396794-f14881e9daaa?auto=format&fit=crop&w=700&q=80" alt="Tools" loading="lazy" />
+        <div class="overlay">Always prepared</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">The Pollock Difference</h2>
+    <p class="section-sub">We treat every home like it's our own. Here's what sets us apart from the rest.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <i class="fas fa-clock"></i>
+        <h3>On Time, Every Time</h3>
+        <p>We respect your schedule. When we say we'll be there at 9 AM, we mean it. No 4-hour arrival windows.</p>
+      </div>
+      <div class="why-item">
+        <i class="fas fa-dollar-sign"></i>
+        <h3>Honest, Upfront Pricing</h3>
+        <p>You'll know exactly what you're paying before we start. No hidden fees, no surprise invoices.</p>
+      </div>
+      <div class="why-item">
+        <i class="fas fa-medal"></i>
+        <h3>Quality Guaranteed</h3>
+        <p>We stand behind our work. If something isn't right, we'll fix it — no questions asked.</p>
+      </div>
+      <div class="why-item">
+        <i class="fas fa-broom"></i>
+        <h3>We Clean Up After</h3>
+        <p>Your home will be cleaner when we leave than when we arrived. We respect your space.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-header">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub">Don't just take our word for it — here's what homeowners in the community have to say.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"Had three ceiling fans installed and two light fixtures replaced. He was on time, worked clean, and even patched a small hole in the ceiling I'd been ignoring for months. Highly recommend."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">JR</div>
+          <div class="author-info">
+            <strong>James R.</strong>
+            <span>Homeowner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"I had a whole room of IKEA furniture to assemble after a move. He knocked it all out in a few hours, everything is solid and level. Would absolutely call again for any home project."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div class="author-info">
+            <strong>Sarah M.</strong>
+            <span>New Homeowner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"Our TV mount, a couple of outlets replaced, and some patching done in the same visit. Fair price, professional work. This is the kind of reliable handyman everyone needs on speed dial."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">DL</div>
+          <div class="author-info">
+            <strong>David L.</strong>
+            <span>Property Owner</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <h2>Ready to Cross Those To-Dos Off Your List?</h2>
+    <p>Call or message us today for a free estimate. We'll get it done.</p>
+    <a href="tel:+1234567890" class="btn-white"><i class="fas fa-phone"></i> Call For a Free Quote</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Ready to get started? Fill out the form or give us a call and we'll get back to you fast.</p>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p>We serve homeowners and renters across the area. Whether it's one small fix or a full day of work, we're ready to help. Same-day and next-day appointments often available.</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:+1234567890">(123) 456-7890</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:info@pollockhandyman.com">info@pollockhandyman.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <strong>Hours</strong>
+            <span>Mon–Sat: 8 AM – 6 PM</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <strong>Service Area</strong>
+            <span>Local area and surrounding neighborhoods</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Request a Free Estimate</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="(555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="service">Type of Service</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Home Repairs & Maintenance</option>
+              <option>Furniture Assembly</option>
+              <option>Electrical & Lighting</option>
+              <option>TV & Appliance Mounting</option>
+              <option>Painting & Drywall</option>
+              <option>General Handyman Work</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Describe Your Project</label>
+            <textarea id="message" placeholder="Tell us what needs to be done..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Request <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="icon"><i class="fas fa-wrench"></i></div>
+          <span style="color:white">Pollock Handyman
+            <small>Services</small>
+          </span>
+        </a>
+        <p>Your trusted local handyman for repairs, installations, and everything in between. Done right the first time.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Home Repairs</a></li>
+          <li><a href="#services">Furniture Assembly</a></li>
+          <li><a href="#services">Electrical & Lighting</a></li>
+          <li><a href="#services">TV Mounting</a></li>
+          <li><a href="#services">Painting & Drywall</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:+1234567890">Call Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Pollock Handyman Services. All rights reserved.</span>
+      <span>Built for quality work you can count on.</span>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#22c55e';
+      setTimeout(() => {
+        btn.innerHTML = 'Send Request <i class="fas fa-arrow-right"></i>';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
